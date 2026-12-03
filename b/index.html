@@ -1,0 +1,71 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F4F5F9">
+<title>案B 日付つきスクラバー | TOUR LOG カルーセル</title><link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+:root{--bg:#F4F5F9;--ink:#15161C;--sub:#5A5E6B;--line:#DFE1E8;--red:#E0282F;--navy:#14273c;--acc:#d84a35;
+--f-display:"Dela Gothic One","Hiragino Sans",sans-serif;--f-body:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--f-body);word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 56px}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sec-h h2{margin:0;font:400 clamp(22px,3.6vw,32px)/1.2 var(--f-display)}
+.kicker{font:700 12px/1 var(--f-mono);letter-spacing:.16em;color:var(--red)}
+/* カード（本番 .karte .seed のまま） */
+.seed{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:0 0 14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.seed .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--navy);padding:9px 14px}
+.seed .when{font:700 11px/1 var(--f-mono);color:#fff;background:var(--acc);padding:5px 7px;border-radius:4px}
+.seed .tag{font:700 11px/1.3 var(--f-body);color:#fff;letter-spacing:.04em}
+.seed .catch{margin:0;font:800 17px/1.5 var(--f-body);padding:12px 16px 0;word-break:normal;line-break:strict}
+.seed .tphoto{margin:10px 16px 0}.seed .tphoto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);-webkit-user-drag:none;user-select:none}
+.album-btn{display:block;margin:10px 16px 0;background:var(--acc);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:11px;border-radius:8px;text-decoration:none}
+.seed ul{margin:10px 16px 0;padding:0;border-top:1.5px solid var(--navy);font-size:14px}
+.seed li{padding:9px 2px;border-bottom:1px dashed #c9d2dc;list-style:none}
+/* エンジン共通 */
+.cz-track{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+.cz-track::-webkit-scrollbar{display:none}
+.cz-card{flex:0 0 330px;max-width:86vw;scroll-snap-align:start}
+.is-drag .cz-track{cursor:grabbing;user-select:none}.is-drag .cz-card{pointer-events:none}
+@media (hover:hover) and (pointer:fine){.cz-track{cursor:grab}}
+.cz-track:focus-visible{box-shadow:0 0 0 3px #1D6FE055;border-radius:12px}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
+.mono{font-family:var(--f-mono)}
+.hint{font:500 12px/1.4 var(--f-body);color:var(--sub);display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.k{display:inline-block;font:700 11px/1 var(--f-mono);border:1.5px solid #b9bfcb;border-bottom-width:3px;border-radius:5px;padding:3px 6px;color:var(--ink);background:#fff}
+@media (hover:none){.pc-only{display:none!important}}
+@media (hover:hover){.sp-only{display:none!important}}
+
+.b .cz-card{flex-basis:330px}
+.b .cz-track{padding:4px 0 6px}
+.b .scrub{margin-top:8px;padding:14px 18px 6px;background:#fff;border:2px solid var(--navy);border-radius:12px}
+.b .row{display:flex;align-items:flex-start;gap:14px}.b .row>.mono{padding-top:5px}
+.b .row .mono{font-weight:700;font-size:13px;color:var(--navy);white-space:nowrap}
+.b input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:28px;background:transparent;margin:0}
+.b input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(var(--acc),var(--acc)) 0/calc(var(--v,0)*1%) 100% no-repeat,#e3e7ee}
+.b input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#e3e7ee}.b input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--acc)}
+.b input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:28px;margin-top:-10px;border-radius:14px;background:var(--navy);border:3px solid #fff;box-shadow:0 2px 8px #14273c55;cursor:grab}
+.b input[type=range]::-moz-range-thumb{width:58px;height:22px;border-radius:14px;background:var(--navy);border:3px solid #fff;box-shadow:0 2px 8px #14273c55;cursor:grab}
+.b input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px #1D6FE066}
+.b .rw{flex:1;min-width:0}.b .rw input{width:100%}.b .ticks{position:relative;height:30px}
+.b .ticks button{position:absolute;left:calc(var(--x)*(100% - 64px) + 32px);transform:translateX(-50%);background:none;border:0;padding:6px 4px;font-size:12px;color:var(--sub)}
+.b .ticks button::before{content:"";display:block;width:2px;height:6px;margin:0 auto 3px;background:#b9bfcb}
+.b .ticks button[aria-current=true]{color:var(--acc);font-weight:700}
+.b .hint{margin-top:2px}
+@media (max-width:700px){.b .cz-card{flex-basis:80vw}.b .row .lab{display:none}.b .ticks button span{font-size:11px}}
+</style></head><body><main class="wrap"><section class="sec"><div class="b cz" data-wheel="free"><div class="sec-h"><span class="kicker">TOUR LOG</span><h2>直近1ヶ月のツアー実話（11/4〜12/1・6組）</h2></div><div class="cz-track" tabindex="0" aria-label="ツアー実話 横スクロール"><article class="seed cz-card" data-title="11/30 タイムゾーンの質問から始まった回">
+<div class="tags"><span class="when">11/30</span><span class="tag">Mary Reichert（1名・自社直予約）</span></div>
+<p class="catch">タイムゾーンの質問から始まった回</p><figure class="tphoto"><img src="../img/tour_mary2.jpg" alt="11/30 Mary Reichertさんのツアー写真" loading="lazy"></figure><a class="album-btn" href="https://photos.animesenseijp.com/2kiEToSGp1wQaFbJ/" target="_blank" rel="noopener">当日のアルバムを見る（Quest Memories）</a><ul><li>予約前に「日本時間10時のツアーに出たいが、太平洋時間のどの枠を選べばいいか分からない」というメールが来て、ユウキが説明。<b>その流れで予約ページの時刻表示を「常に日本時間固定」に設定変更</b>するきっかけになった回。ツアー自体は11:00〜15:00、VIE DE FRANCE秋葉原集合。</li><li>当初11/29→11/30にリスケ済み。</li></ul></article><article class="seed cz-card" data-title="12/1 「1,500本以上見た地元民が案内する」の一人ツアー">
+<div class="tags"><span class="when">12/1</span><span class="tag">Luis Gonzalez（1名・自社直予約）</span></div>
+<p class="catch">「1,500本以上見た地元民が案内する」の一人ツアー</p><figure class="tphoto"><img src="../img/tour_luis.jpg" alt="12/1 Luis Gonzalezさんのツアー写真" loading="lazy"></figure><a class="album-btn" href="https://photos.animesenseijp.com/SNVR1CTdxM6qr_J8/" target="_blank" rel="noopener">当日のアルバムを見る（Quest Memories）</a><ul><li>14:00〜18:00、VIE DE FRANCE秋葉原集合。予約ページの定型文どおり<b>「好きな作品を教えてくれればそれに合わせて組む」方式</b>で実施。直前に10:00〜14:00枠で一度予約が入ってキャンセルされ、14:00〜18:00で確定し直した経緯あり。</li><li>この日は11:00〜14:00にCemさんとの新宿ランチ＋グローブ受け渡しを済ませてから直行する、移動込みの1日だった。</li></ul></article><article class="seed cz-card" data-title="11/17 有料予約ではなく「コラボ動画と交換」で実現した回">
+<div class="tags"><span class="when">11/17</span><span class="tag">Valeskaさん＋弟Stefanoさん＋母Carolinaさん（3名・アルゼンチン）</span></div>
+<p class="catch">有料予約ではなく「コラボ動画と交換」で実現した回</p><figure class="tphoto"><img src="../img/tour_valeska.jpg" alt="11/17 Valeskaさん一家のツアー写真" loading="lazy"></figure><a class="album-btn" href="https://photos.animesenseijp.com/kUYLa0N01ZBUeRLm/" target="_blank" rel="noopener">当日のアルバムを見る（Quest Memories）</a><ul><li>本人のYouTube/Instagram/TikTok実績と交換に無償で案内した案件。紹介者は過去にも同じ紹介で来たことがある矢作進くん。好きな作品はドラゴンボールZ・鬼滅の刃・SPY×FAMILY・呪術廻戦ほか大量、<b>お母さんはマジンガーZ・ロボテック世代</b>。</li><li>集合はVIE DE FRANCE秋葉原、所要は約3時間。日本でサバイバルする基礎日本語のリクエストも受けている。</li></ul></article><article class="seed cz-card" data-title="11/13 品川でピックアップして秋葉原を回り、新幹線で送り出したサプライズ誕生日ツアー">
+<div class="tags"><span class="when">11/13</span><span class="tag">Margaretさんの甥っ子（1名・経由）</span></div>
+<p class="catch">品川でピックアップして秋葉原を回り、新幹線で送り出したサプライズ誕生日ツアー</p><figure class="tphoto"><img src="../img/tour_philip.jpg" alt="11/13 Margaretさんの甥っ子さんのツアー写真" loading="lazy"></figure><a class="album-btn" href="https://photos.animesenseijp.com/VHxflkeZtx_erbRq/" target="_blank" rel="noopener">当日のアルバムを見る（Quest Memories）</a><ul><li>30代の甥っ子さん1名を品川Nタワーでピックアップ→秋葉原を半日案内→スーツケースは駅ロッカーに預けたまま→14:00東京駅で岡山行きの新幹線を見送り。軸はOne Piece・サカモトデイズ・ポケモン・フリーレン。</li></ul></article><article class="seed cz-card" data-title="11/24 9歳の娘が買い物係、お父さんがゲーセン係で分担した家族">
+<div class="tags"><span class="when">11/24</span><span class="tag">Jennifer Westさん一家（cal.com直予約）</span></div>
+<p class="catch">9歳の娘が買い物係、お父さんがゲーセン係で分担した家族</p><figure class="tphoto"><img src="../img/tour_jennifer2.jpg" alt="11/24 Jennifer Westさん一家のツアー写真" loading="lazy"></figure><a class="album-btn" href="https://photos.animesenseijp.com/WIVQcLm4lUb1SYGz/" target="_blank" rel="noopener">当日のアルバムを見る（Quest Memories）</a><ul><li>4時間の東京ツアー。好きな作品はジブリ・ポケモン・ニノ国・サンリオ、娘さんは猫とカワイイ好き・読書家・工作好き、<b>お母さんはカスタムキーボード作りに興味</b>。予約メモは「My daughter will be the shopper」。</li></ul></article><article class="seed cz-card" data-title="11/25 スペイン語が母語の20代カップルを、ゆっくり平易な英語で案内した回">
+<div class="tags"><span class="when">11/25</span><span class="tag">メキシコ人カップル2名（Oshinobi Travel経由・貸切）</span></div>
+<p class="catch">スペイン語が母語の20代カップルを、ゆっくり平易な英語で案内した回</p><figure class="tphoto"><img src="../img/tour_victor.jpg" alt="11/25 Victor Gonzalezさんカップルのツアー写真" loading="lazy"></figure><a class="album-btn" href="https://photos.animesenseijp.com/dmrlf3R-9mk_3lDd/" target="_blank" rel="noopener">当日のアルバムを見る（Quest Memories）</a><ul><li>手配書に「英語は通じるがネイティブではない→ゆっくり平易な英語で」と特記のある案件。代表者はVictor Gonzalez様、ガイド料66,000円（税込）。</li></ul></article></div>
+<div class="scrub"><div class="row"><span class="mono lab">TOUR</span><span class="mono"><span data-cz-now>01</span>/<span data-cz-total></span></span>
+<div class="rw"><input type="range" min="0" value="0" data-cz-range aria-label="ツアー実話をスクロール"><div class="ticks"><button data-cz-go="0" style="--x:0.0"><span class="mono">11/30</span></button><button data-cz-go="1" style="--x:0.2"><span class="mono">12/1</span></button><button data-cz-go="2" style="--x:0.4"><span class="mono">11/17</span></button><button data-cz-go="3" style="--x:0.6"><span class="mono">11/13</span></button><button data-cz-go="4" style="--x:0.8"><span class="mono">11/24</span></button><button data-cz-go="5" style="--x:1.0"><span class="mono">11/25</span></button></div></div></div></div>
+<p class="hint pc-only"><span>つまみを引く</span><span><span class="k">ホイール</span> でも横に流れます</span><span><span class="k">←</span> <span class="k">→</span></span></p></div></section></main>
+<script src="../carousel.js"></script></body></html>
